@@ -1,0 +1,6 @@
+CREATE TABLE members(id TEXT PRIMARY KEY,name TEXT NOT NULL,code_hash TEXT NOT NULL UNIQUE,created_at INTEGER NOT NULL);
+CREATE TABLE events(id TEXT PRIMARY KEY,title TEXT NOT NULL,address TEXT NOT NULL,lat REAL NOT NULL CHECK(lat BETWEEN -90 AND 90),lon REAL NOT NULL CHECK(lon BETWEEN -180 AND 180),radius INTEGER NOT NULL CHECK(radius BETWEEN 25 AND 500),starts_at INTEGER NOT NULL,opens_at INTEGER NOT NULL,closes_at INTEGER NOT NULL CHECK(closes_at>=starts_at+3600000),qr_hash TEXT,qr_expires INTEGER);
+CREATE TABLE attendance(event_id TEXT NOT NULL REFERENCES events(id),member_id TEXT NOT NULL REFERENCES members(id),status TEXT NOT NULL CHECK(status IN ('arrived','excused','absent')),arrived_at INTEGER,method TEXT NOT NULL,paid_cents INTEGER NOT NULL DEFAULT 0 CHECK(paid_cents BETWEEN 0 AND 9000),updated_at INTEGER NOT NULL,PRIMARY KEY(event_id,member_id),CHECK((status='arrived' AND arrived_at IS NOT NULL) OR (status!='arrived' AND arrived_at IS NULL)));
+CREATE TABLE audit(id TEXT PRIMARY KEY,at INTEGER NOT NULL,action TEXT NOT NULL,event_id TEXT,member_id TEXT,details TEXT NOT NULL);
+CREATE INDEX events_start ON events(starts_at);
+CREATE INDEX attendance_member ON attendance(member_id);

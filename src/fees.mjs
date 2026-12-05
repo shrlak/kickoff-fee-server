@@ -1,0 +1,5 @@
+export const MIN=60000, ABSENCE_FEE=3000;
+export function feeForMinutes(m){m=Math.min(60,Math.max(0,Math.ceil(m)));return 50*Math.min(m,10)+100*Math.min(Math.max(m-10,0),10)+150*Math.min(Math.max(m-20,0),10)+200*Math.max(m-30,0)}
+export function feeAt(start,end){return feeForMinutes((end-start)/MIN)}
+export function attendanceView(event,row,now){const status=row?.status??(now<event.starts_at?'pending':now>event.closes_at?'absent':'waiting');const end=row?.arrived_at??now;const minutes=status==='excused'?0:status==='absent'?60:Math.min(60,Math.max(0,Math.ceil((end-event.starts_at)/MIN)));return {status,minutes,fee_cents:status==='excused'?0:status==='absent'?ABSENCE_FEE:feeForMinutes(minutes),paid_cents:row?.paid_cents??0,arrived_at:row?.arrived_at??null,method:row?.method??null}}
+export function distanceMeters(a,b,c,d){const rad=Math.PI/180;const h=Math.sin((c-a)*rad/2)**2+Math.cos(a*rad)*Math.cos(c*rad)*Math.sin((d-b)*rad/2)**2;return 6371000*2*Math.asin(Math.sqrt(Math.min(1,Math.max(0,h))))}

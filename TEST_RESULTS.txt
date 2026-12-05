@@ -1,0 +1,154 @@
+
+> kickoff-fee-server@2.2.0 test
+> node --test test/*.test.mjs
+
+TAP version 13
+# (node:1192) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: shared DB: authentication, roles, GPS, duplicate prevention, late fees, payments and isolation
+ok 1 - shared DB: authentication, roles, GPS, duplicate prevention, late fees, payments and isolation
+  ---
+  duration_ms: 46.02451
+  type: 'test'
+  ...
+# Subtest: -1min = 0 cents
+ok 2 - -1min = 0 cents
+  ---
+  duration_ms: 1.111387
+  type: 'test'
+  ...
+# Subtest: 0min = 0 cents
+ok 3 - 0min = 0 cents
+  ---
+  duration_ms: 0.198159
+  type: 'test'
+  ...
+# Subtest: 0.01min = 50 cents
+ok 4 - 0.01min = 50 cents
+  ---
+  duration_ms: 0.113672
+  type: 'test'
+  ...
+# Subtest: 1min = 50 cents
+ok 5 - 1min = 50 cents
+  ---
+  duration_ms: 0.107472
+  type: 'test'
+  ...
+# Subtest: 10min = 500 cents
+ok 6 - 10min = 500 cents
+  ---
+  duration_ms: 0.121783
+  type: 'test'
+  ...
+# Subtest: 11min = 600 cents
+ok 7 - 11min = 600 cents
+  ---
+  duration_ms: 0.111168
+  type: 'test'
+  ...
+# Subtest: 20min = 1500 cents
+ok 8 - 20min = 1500 cents
+  ---
+  duration_ms: 0.100392
+  type: 'test'
+  ...
+# Subtest: 21min = 1650 cents
+ok 9 - 21min = 1650 cents
+  ---
+  duration_ms: 0.096355
+  type: 'test'
+  ...
+# Subtest: 30min = 3000 cents
+ok 10 - 30min = 3000 cents
+  ---
+  duration_ms: 0.427856
+  type: 'test'
+  ...
+# Subtest: 31min = 3200 cents
+ok 11 - 31min = 3200 cents
+  ---
+  duration_ms: 0.391601
+  type: 'test'
+  ...
+# Subtest: 40min = 5000 cents
+ok 12 - 40min = 5000 cents
+  ---
+  duration_ms: 0.292752
+  type: 'test'
+  ...
+# Subtest: 41min = 5200 cents
+ok 13 - 41min = 5200 cents
+  ---
+  duration_ms: 0.085879
+  type: 'test'
+  ...
+# Subtest: 50min = 7000 cents
+ok 14 - 50min = 7000 cents
+  ---
+  duration_ms: 0.071388
+  type: 'test'
+  ...
+# Subtest: 51min = 7200 cents
+ok 15 - 51min = 7200 cents
+  ---
+  duration_ms: 0.058859
+  type: 'test'
+  ...
+# Subtest: 60min = 9000 cents
+ok 16 - 60min = 9000 cents
+  ---
+  duration_ms: 0.053401
+  type: 'test'
+  ...
+# Subtest: 61min = 9000 cents
+ok 17 - 61min = 9000 cents
+  ---
+  duration_ms: 0.069585
+  type: 'test'
+  ...
+# Subtest: 90min = 9000 cents
+ok 18 - 90min = 9000 cents
+  ---
+  duration_ms: 0.05958
+  type: 'test'
+  ...
+# Subtest: waiting at 60 min accrues $90
+ok 19 - waiting at 60 min accrues $90
+  ---
+  duration_ms: 0.153071
+  type: 'test'
+  ...
+# Subtest: after close absent $30
+ok 20 - after close absent $30
+  ---
+  duration_ms: 0.103036
+  type: 'test'
+  ...
+# Subtest: attendee $90 even after 60min
+ok 21 - attendee $90 even after 60min
+  ---
+  duration_ms: 0.154332
+  type: 'test'
+  ...
+# Subtest: excused $0
+ok 22 - excused $0
+  ---
+  duration_ms: 0.126291
+  type: 'test'
+  ...
+# Subtest: distance
+ok 23 - distance
+  ---
+  duration_ms: 0.215065
+  type: 'test'
+  ...
+1..23
+# tests 23
+# suites 0
+# pass 23
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 109.943642
